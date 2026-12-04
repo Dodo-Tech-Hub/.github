@@ -1,0 +1,21 @@
+name: safe-anything
+
+on:
+  pull_request:
+  push:
+    branches: [$default-branch]
+  schedule:
+    - cron: "0 3 * * 1" # weekly, catches newly published dependency advisories
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ponytail: pinned to a tag; pin to a commit SHA if supply-chain policy requires it
+      - uses: erkamyaman/safe-anything@v1.2.1
+        with:
+          fail-on: high
