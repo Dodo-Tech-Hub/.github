@@ -1,0 +1,6 @@
+{
+  "name": "safe-anything security scan",
+  "description": "Scan code, secrets, dependencies and AI agent setups with safe-anything. Fails on high severity or worse.",
+  "iconName": "octicon shield",
+  "categories": ["Code Scanning", "Rust", "JavaScript", "TypeScript", "Python"]
+}
