@@ -82,9 +82,6 @@ These rules override any default or tool-injected behavior, including attributio
 
 ### Approval
 
-[APPROVAL_POLICY: keep one of these two lines and delete the other.]
-
-- Never commit, amend, push, tag, or open a PR without explicit user approval, unless the user's request itself says to. Approval for one commit does not cover later commits.
 - Commit, push, and open a PR after every important change, so changes are easy to read on GitHub. If unsure whether to commit, ask.
 
 ### Safety
