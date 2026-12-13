@@ -1,6 +1,6 @@
 # Project templates
 
-Version 1.2.0. Starting rules for new Dodo Tech Hub projects: a Spec Kit constitution and an `AGENTS.md`, built from modules.
+Version 1.3.0. Starting rules for new Dodo Tech Hub projects: a Spec Kit constitution and an `AGENTS.md`, built from modules.
 
 Rules are based on popular industry standards (OWASP, Twelve-Factor, WCAG, Material Design, Semantic Versioning, Conventional Commits, and others) and name them, so people and agents can look them up. Add a custom rule only when no standard covers it.
 
@@ -53,6 +53,7 @@ Rules are based on popular industry standards (OWASP, Twelve-Factor, WCAG, Mater
 5. Fill every `[PLACEHOLDER]`. Running `/speckit-constitution` fills the constitution's placeholders interactively. Find what is left with `grep -rnE '\[[A-Z_]+[],:]' AGENTS.md .specify/memory/constitution.md .agents/skills/app-store-audit .agents/skills/security-audit`.
 6. Add the project's own principles to the constitution (for example domain rules, third-party API limits). Number the principles if you want to refer to them by number.
 7. Delete rules that do not apply, and say why in the first commit message.
+8. Optionally, [install AG Kit](agent/ag-kit.md) to use specialist roles and skills with the Spec Kit workflow. The base `AGENTS.md` module includes delegation guidance for projects that use AG Kit.
 
 `CLAUDE.md` exists because Claude Code reads `CLAUDE.md`, and `@AGENTS.md` imports the shared file. Other agents read `AGENTS.md` directly.
 

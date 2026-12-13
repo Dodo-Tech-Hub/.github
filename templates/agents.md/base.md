@@ -1,4 +1,4 @@
-<!-- templates v1.0.0: agents.md/base.md -->
+<!-- templates v1.3.0: agents.md/base.md -->
 # AGENTS.md
 
 Instructions for every coding agent working in this repository (Claude Code, opencode, Codex, Gemini CLI, Cursor, Copilot, and others). Project rules live in `.specify/memory/constitution.md`; this file holds runtime guidance.
@@ -48,20 +48,27 @@ Every `spec.md` has a `**Status**:` line near the top. Use only these values. Fo
 
 Set `In progress` when `speckit-implement` starts, and `Implemented` when the work is merged.
 
-### Model per step
+### Agent roles and model selection
 
-Steps that need judgment use a deep-reasoning model. Steps that follow a written plan use a fast coding model.
+Use a deep-reasoning model for decisions and reviews and a fast coding model for tasks that follow a written plan. The suggested roles apply when AG Kit is installed.
 
-| Step | Model | Why |
-|------|-------|-----|
-| `speckit-constitution`, `speckit-specify`, `speckit-clarify`, `speckit-plan` | Deep reasoning | Requirements and architecture. Mistakes here spread to every later step. |
-| `speckit-analyze`, `speckit-converge` | Deep reasoning | They find gaps across many files. |
-| `speckit-tasks`, `speckit-checklist` | Fast coding | They follow the structure of the plan. |
-| `speckit-implement` | Fast coding | The plan and tasks already decide the design. |
-| Code review | Deep reasoning | It replaces a line-by-line human review. |
+| Step | Preferred role | Model |
+|------|----------------|-------|
+| `speckit-constitution` | `project-planner` | Deep reasoning |
+| `speckit-specify`, `speckit-clarify` | `product-manager` | Deep reasoning |
+| `speckit-plan` | `project-planner` | Deep reasoning |
+| `speckit-checklist` | `test-engineer` | Fast coding |
+| `speckit-tasks` | `project-planner` | Fast coding |
+| `speckit-analyze` | `orchestrator` | Deep reasoning |
+| `speckit-implement` | Relevant domain specialist | Fast coding |
+| `speckit-converge` | `test-engineer` | Deep reasoning |
+| Code review | Independent domain specialist | Deep reasoning |
 
-- The review agent starts with a fresh context and, where possible, uses a different model from the author agent.
+- Use a fresh agent for independent review and verification, with a different model from the author where possible. If delegation is unavailable, say so and distinguish self-checks from independent review. Report only agents actually spawned.
 - Do not pin models by editing the generated `speckit-*` skill or command files. A Spec Kit upgrade can overwrite them.
+- When using AG Kit, follow the existing Spec Kit workflow. Project instructions and the constitution take precedence over conflicting AG Kit guidance.
+- Consult `.agents/ARCHITECTURE.md` to select a specialist such as `mobile-developer`, `backend-specialist` or `frontend-specialist`. Follow its role definition in `.agents/agent/` and load the skills it references from `.agents/skills/` as needed.
+- For complex tasks, follow `.agents/agent/orchestrator.md` and delegate to native subagents when supported. Run independent tasks in parallel when safe.
 
 ## Docs and comments
 
