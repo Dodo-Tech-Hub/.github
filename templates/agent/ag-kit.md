@@ -11,7 +11,7 @@ If the project already has an `.agents/` folder, preview the changes with `npx @
 npx @vudovn/ag-kit init
 ```
 
-For existing projects, copy the [agent roles and delegation section](../agents.md/base.md#agent-roles-and-delegation) into the project's `AGENTS.md`.
+For existing projects, copy the [agent roles and model selection section](../agents.md/base.md#agent-roles-and-model-selection) into the project's `AGENTS.md`.
 
 ## Update
 
