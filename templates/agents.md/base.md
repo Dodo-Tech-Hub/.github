@@ -1,4 +1,4 @@
-<!-- templates v1.0.0: agents.md/base.md -->
+<!-- templates v1.3.0: agents.md/base.md -->
 # AGENTS.md
 
 Instructions for every coding agent working in this repository (Claude Code, opencode, Codex, Gemini CLI, Cursor, Copilot, and others). Project rules live in `.specify/memory/constitution.md`; this file holds runtime guidance.
@@ -62,6 +62,14 @@ Steps that need judgment use a deep-reasoning model. Steps that follow a written
 
 - The review agent starts with a fresh context and, where possible, uses a different model from the author agent.
 - Do not pin models by editing the generated `speckit-*` skill or command files. A Spec Kit upgrade can overwrite them.
+
+## Agent roles and delegation
+
+When AG Kit is installed, use its specialists within the existing Spec Kit workflow. Project instructions and the constitution take precedence over conflicting AG Kit guidance.
+
+- Read `.agents/ARCHITECTURE.md` to select a specialist. Follow its role definition in `.agents/agent/` and load the skills it references from `.agents/skills/` as needed.
+- For complex tasks, follow `.agents/agent/orchestrator.md` and delegate to native subagents when supported. Run independent tasks in parallel when safe.
+- Use a fresh agent for independent review and verification. If delegation is unavailable, say so and distinguish self-checks from independent review. Report only agents actually spawned.
 
 ## Docs and comments
 
